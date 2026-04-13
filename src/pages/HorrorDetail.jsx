@@ -7,6 +7,7 @@ import './upcomming.scss'
 const HorrorDetail = () => {
     const apikey=import.meta.env.VITE_API_KEY;
     const {id}=useParams();
+    const [credits, setCredits] = useState(null)
     const [isloading, setIsLoading]=useState(true);
     const [m, setM]=useState(null);
     useEffect(()=>{
@@ -16,6 +17,11 @@ const HorrorDetail = () => {
             setM(res.data);
             setIsLoading(false);
         })
+        // 출연진 ⭐ 추가
+        axios.get(`https://api.themoviedb.org/3/movie/${id}/credits?api_key=${apikey}&language=ko-KR`)
+            .then(res => {
+            setCredits(res.data)
+            })
     },[id])
     return (
         <div className='upCommingDetail'>
@@ -51,6 +57,20 @@ const HorrorDetail = () => {
                                         <span key={genre.id} className='genres'>{genre.name}</span>
                                     ))}
                                 </div>
+                            </div>
+                        </div>
+                        <div className="textBoxCast">
+                            <span>출연진 : </span>
+                            <div className="castList">
+                                {credits && credits.cast.slice(0, 5).map(actor => (
+                                    <div key={actor.id} className="actorItem">
+                                    <img 
+                                        src={`https://image.tmdb.org/t/p/w200${actor.profile_path}`} 
+                                        alt={actor.name} 
+                                    />
+                                    <p>{actor.name}</p>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>

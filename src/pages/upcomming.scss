@@ -70,5 +70,31 @@
                 }
             }
         }
+        .textBoxCast{
+
+            .castList{
+                width: 100%;
+                display: flex;
+                gap: 60px;
+                align-items: center;
+                list-style: none;
+                flex-wrap: wrap;
+
+                .actorItem{
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 30px;
+                    color: #000;
+
+                    img{
+                        border-radius: 5%;
+                        width: 100px;
+                        height: 150px;
+                    }
+                }
+            }
+        }
     }
 }
